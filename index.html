@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Gramática - Vila dos Crentes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        header {
+            background: linear-gradient(135deg, #4a5fd9 0%, #5a3d8a 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav ul li a:hover {
+            background: #34495e;
+            border-bottom: 3px solid #3498db;
+        }
+
+        nav ul li a.active {
+            background: #34495e;
+            border-bottom: 3px solid #3498db;
+        }
+
+        main {
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #4a5fd9;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #4a5fd9;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #5a3d8a;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-left: 4px solid #4a5fd9;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .example {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .tip strong {
+            color: #856404;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        table th {
+            background: #4a5fd9;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .link-card {
+            background: white;
+            border: 2px solid #4a5fd9;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .link-card h4 {
+            color: #4a5fd9;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .link-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .link-card a {
+            display: inline-block;
+            background: #4a5fd9;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .link-card a:hover {
+            background: #3a4fc9;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .home-section {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .home-section h2 {
+            color: #4a5fd9;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            border: none;
+        }
+
+        .home-section p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .feature h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li a {
+                padding: 0.75rem;
+            }
+
+            .link-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Portal de Gramática da Língua Portuguesa</h1>
+            <p>Vila dos Crentes - Aprendendo Gramática de Forma Interativa</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#inicio" class="nav-link active" onclick="showSection('inicio')">Início</a></li>
+                <li><a href="#substantivos" class="nav-link" onclick="showSection('substantivos')">Substantivos</a></li>
+                <li><a href="#verbos" class="nav-link" onclick="showSection('verbos')">Verbos</a></li>
+                <li><a href="#adjetivos" class="nav-link" onclick="showSection('adjetivos')">Adjetivos</a></li>
+                <li><a href="#pronomes" class="nav-link" onclick="showSection('pronomes')">Pronomes</a></li>
+                <li><a href="#artigos" class="nav-link" onclick="showSection('artigos')">Artigos</a></li>
+                <li><a href="#conjuncoes" class="nav-link" onclick="showSection('conjuncoes')">Conjunções</a></li>
+                <li><a href="#preposicoes" class="nav-link" onclick="showSection('preposicoes')">Preposições</a></li>
+                <li><a href="#adverbios" class="nav-link" onclick="showSection('adverbios')">Advérbios</a></li>
+                <li><a href="#links" class="nav-link" onclick="showSection('links')">Links Úteis</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- SEÇÃO INÍCIO -->
+            <section id="inicio" class="section active">
+                <div class="home-section">
+                    <h2>Bem-vindo ao Portal de Gramática! 🎓</h2>
+                    <p>Explore o maravilhoso mundo da Língua Portuguesa através de conteúdos didáticos e exemplos práticos.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <h3>📖 Conteúdo Completo</h3>
+                            <p>Aprenda todas as classes gramaticais com explicações claras e exemplos do dia a dia.</p>
+                        </div>
+                        <div class="feature">
+                            <h3>💡 Exemplos Práticos</h3>
+                            <p>Cada conceito vem acompanhado de exemplos que facilitam o entendimento.</p>
+                        </div>
+                        <div class="feature">
+                            <h3>🔗 Links Educativos</h3>
+                            <p>Acesse sites confiáveis para aprofundar ainda mais seus conhecimentos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO SUBSTANTIVOS -->
+            <section id="substantivos" class="section">
+                <h2>Substantivos</h2>
+                
+                <div class="card">
+                    <h4>O que são Substantivos?</h4>
+                    <p>Substantivos são palavras que dão nome a seres, objetos, lugares, sentimentos, qualidades, ações e fenômenos.</p>
+                </div>
+
+                <h3>Classificação dos Substantivos</h3>
+
+                <div class="card">
+                    <h4>1. Substantivos Comuns</h4>
+                    <p>Nomeiam seres de uma mesma espécie de forma genérica.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> cidade, menino, cachorro, escola, rio
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>2. Substantivos Próprios</h4>
+                    <p>Nomeiam seres específicos, particulares. Sempre começam com letra maiúscula.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> Brasil, Maria, Vila dos Crentes, Rio Amazonas, Fido
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>3. Substantivos Concretos</h4>
+                    <p>Nomeiam seres de existência independente, que podem ser vistos ou tocados.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> mesa, livro, árvore, professor, computador
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>4. Substantivos Abstratos</h4>
+                    <p>Nomeiam seres que dependem de outros para existir: sentimentos, qualidades, ações.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> amor, felicidade, tristeza, beleza, corrida
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>5. Substantivos Coletivos</h4>
+                    <p>Nomeiam grupos ou conjuntos de seres da mesma espécie.</p>
+                    <table>
+                        <tr>
+                            <th>Coletivo</th>
+                            <th>Conjunto de</th>
+                        </tr>
+                        <tr>
+                            <td>Alcateia</td>
+                            <td>Lobos</td>
+                        </tr>
+                        <tr>
+                            <td>Biblioteca</td>
+                            <td>Livros</td>
+                        </tr>
+                        <tr>
+                            <td>Cardume</td>
+                            <td>Peixes</td>
+                        </tr>
+                        <tr>
+                            <td>Enxame</td>
+                            <td>Abelhas</td>
+                        </tr>
+                        <tr>
+                            <td>Turma</td>
+                            <td>Alunos</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Para identificar um substantivo, pergunte: "Isso é um ser, objeto ou conceito que pode ser nomeado?"
+                </div>
+            </section>
+
+            <!-- SEÇÃO VERBOS -->
+            <section id="verbos" class="section">
+                <h2>Verbos</h2>
+                
+                <div class="card">
+                    <h4>O que são Verbos?</h4>
+                    <p>Verbos são palavras que indicam ação, estado, fenômeno da natureza ou mudança de estado.</p>
+                </div>
+
+                <h3>Tipos de Verbos</h3>
+
+                <div class="card">
+                    <h4>1. Verbos de Ação</h4>
+                    <p>Indicam uma ação praticada pelo sujeito.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> correr, estudar, escrever, comer, brincar
+                        <br><strong>Frase:</strong> "Os alunos <u>estudam</u> gramática todos os dias."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>2. Verbos de Estado</h4>
+                    <p>Indicam estado ou qualidade do sujeito.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> ser, estar, ficar, permanecer, continuar
+                        <br><strong>Frase:</strong> "Maria <u>está</u> feliz com a nota."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>3. Verbos de Fenômeno da Natureza</h4>
+                    <p>Indicam fenômenos naturais. São sempre impessoais (sem sujeito).</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> chover, nevar, ventar, trovejar, anoitecer
+                        <br><strong>Frase:</strong> "Ontem <u>choveu</u> muito na Vila dos Crentes."
+                    </div>
+                </div>
+
+                <h3>Conjugações Verbais</h3>
+                <p>Os verbos em português são divididos em três conjugações:</p>
+
+                <table>
+                    <tr>
+                        <th>Conjugação</th>
+                        <th>Terminação</th>
+                        <th>Exemplos</th>
+                    </tr>
+                    <tr>
+                        <td>1ª Conjugação</td>
+                        <td>-AR</td>
+                        <td>cantar, amar, estudar, andar</td>
+                    </tr>
+                    <tr>
+                        <td>2ª Conjugação</td>
+                        <td>-ER</td>
+                        <td>vender, comer, correr, viver</td>
+                    </tr>
+                    <tr>
+                        <td>3ª Conjugação</td>
+                        <td>-IR</td>
+                        <td>partir, dormir, sentir, sair</td>
+                    </tr>
+                </table>
+
+                <h3>Tempos Verbais Principais</h3>
+
+                <div class="card">
+                    <h4>Presente</h4>
+                    <p>Indica ação que acontece no momento atual.</p>
+                    <div class="example">
+                        Eu <u>estudo</u>, tu <u>estudas</u>, ele <u>estuda</u>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Pretérito (Passado)</h4>
+                    <p>Indica ação que já aconteceu.</p>
+                    <div class="example">
+                        Eu <u>estudei</u>, tu <u>estudaste</u>, ele <u>estudou</u>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Futuro</h4>
+                    <p>Indica ação que ainda vai acontecer.</p>
+                    <div class="example">
+                        Eu <u>estudarei</u>, tu <u>estudarás</u>, ele <u>estudará</u>
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Para identificar o verbo, pergunte: "O que o sujeito faz?" ou "Como o sujeito está?"
+                </div>
+            </section>
+
+            <!-- SEÇÃO ADJETIVOS -->
+            <section id="adjetivos" class="section">
+                <h2>Adjetivos</h2>
+                
+                <div class="card">
+                    <h4>O que são Adjetivos?</h4>
+                    <p>Adjetivos são palavras que caracterizam, qualificam ou dão qualidade aos substantivos.</p>
+                </div>
+
+                <h3>Tipos de Adjetivos</h3>
+
+                <div class="card">
+                    <h4>1. Adjetivos Simples</h4>
+                    <p>Formados por apenas um radical.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> bonito, grande, feliz, azul, brasileiro
+                        <br><strong>Frase:</strong> "A menina <u>bonita</u> ganhou um livro <u>interessante</u>."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>2. Adjetivos Compostos</h4>
+                    <p>Formados por dois ou mais radicais.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> azul-claro, verde-escuro, político-econômico, surdo-mudo
+                        <br><strong>Frase:</strong> "O céu está <u>azul-claro</u> hoje."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>3. Adjetivos Pátrios</h4>
+                    <p>Indicam nacionalidade ou lugar de origem.</p>
+                    <table>
+                        <tr>
+                            <th>Lugar</th>
+                            <th>Adjetivo Pátrio</th>
+                        </tr>
+                        <tr>
+                            <td>Brasil</td>
+                            <td>brasileiro</td>
+                        </tr>
+                        <tr>
+                            <td>Maranhão</td>
+                            <td>maranhense</td>
+                        </tr>
+                        <tr>
+                            <td>Portugal</td>
+                            <td>português</td>
+                        </tr>
+                        <tr>
+                            <td>França</td>
+                            <td>francês</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Graus do Adjetivo</h3>
+
+                <div class="card">
+                    <h4>Grau Comparativo</h4>
+                    <p><strong>Igualdade:</strong> tão... quanto</p>
+                    <div class="example">Maria é <u>tão inteligente quanto</u> Pedro.</div>
+                    
+                    <p><strong>Superioridade:</strong> mais... que</p>
+                    <div class="example">João é <u>mais alto que</u> Carlos.</div>
+                    
+                    <p><strong>Inferioridade:</strong> menos... que</p>
+                    <div class="example">Este livro é <u>menos interessante que</u> aquele.</div>
+                </div>
+
+                <div class="card">
+                    <h4>Grau Superlativo</h4>
+                    <p><strong>Absoluto Analítico:</strong> muito + adjetivo</p>
+                    <div class="example">A prova estava <u>muito difícil</u>.</div>
+                    
+                    <p><strong>Absoluto Sintético:</strong> adjetivo + íssimo/érrimo</p>
+                    <div class="example">A prova estava <u>dificílima</u>.</div>
+                    
+                    <p><strong>Relativo de Superioridade:</strong> o mais... de</p>
+                    <div class="example">Ela é <u>a mais estudiosa da turma</u>.</div>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Para identificar um adjetivo, pergunte: "Como é o substantivo?" A resposta será um adjetivo.
+                </div>
+            </section>
+
+            <!-- SEÇÃO PRONOMES -->
+            <section id="pronomes" class="section">
+                <h2>Pronomes</h2>
+                
+                <div class="card">
+                    <h4>O que são Pronomes?</h4>
+                    <p>Pronomes são palavras que substituem ou acompanham os substantivos, indicando pessoas do discurso ou posse.</p>
+                </div>
+
+                <h3>Tipos de Pronomes</h3>
+
+                <div class="card">
+                    <h4>1. Pronomes Pessoais</h4>
+                    <p>Substituem os nomes das pessoas do discurso.</p>
+                    <table>
+                        <tr>
+                            <th>Pessoa</th>
+                            <th>Reto</th>
+                            <th>Oblíquo</th>
+                        </tr>
+                        <tr>
+                            <td>1ª singular</td>
+                            <td>eu</td>
+                            <td>me, mim, comigo</td>
+                        </tr>
+                        <tr>
+                            <td>2ª singular</td>
+                            <td>tu</td>
+                            <td>te, ti, contigo</td>
+                        </tr>
+                        <tr>
+                            <td>3ª singular</td>
+                            <td>ele, ela</td>
+                            <td>o, a, lhe, se, si</td>
+                        </tr>
+                        <tr>
+                            <td>1ª plural</td>
+                            <td>nós</td>
+                            <td>nos, conosco</td>
+                        </tr>
+                        <tr>
+                            <td>2ª plural</td>
+                            <td>vós</td>
+                            <td>vos, convosco</td>
+                        </tr>
+                        <tr>
+                            <td>3ª plural</td>
+                            <td>eles, elas</td>
+                            <td>os, as, lhes, se, si</td>
+                        </tr>
+                    </table>
+                    <div class="example">
+                        <strong>Frase:</strong> "<u>Eu</u> vi <u>ela</u> na escola." / "Maria <u>me</u> deu um presente."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>2. Pronomes Possessivos</h4>
+                    <p>Indicam posse, relação de pertencimento.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> meu, minha, teu, tua, seu, sua, nosso, nossa, vosso, vossa
+                        <br><strong>Frase:</strong> "Este é o <u>meu</u> livro e aquele é o <u>seu</u>."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>3. Pronomes Demonstrativos</h4>
+                    <p>Indicam posição no espaço ou no tempo.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> este, esse, aquele, isto, isso, aquilo
+                        <br><strong>Frase:</strong> "<u>Este</u> caderno é meu, <u>esse</u> é seu e <u>aquele</u> é dele."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>4. Pronomes Indefinidos</h4>
+                    <p>Referem-se à 3ª pessoa de modo vago, impreciso.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> algum, nenhum, todo, muito, pouco, certo, vários, alguns, qualquer
+                        <br><strong>Frase:</strong> "<u>Alguém</u> deixou <u>alguma</u> coisa aqui."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>5. Pronomes Interrogativos</h4>
+                    <p>Usados em frases interrogativas.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> que, quem, qual, quanto
+                        <br><strong>Frase:</strong> "<u>Quem</u> fez a tarefa? <u>Qual</u> é a sua resposta?"
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>6. Pronomes Relativos</h4>
+                    <p>Relacionam-se com um termo anterior, evitando repetição.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> que, quem, onde, qual, cujo
+                        <br><strong>Frase:</strong> "O livro <u>que</u> comprei é interessante."
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Pronomes evitam a repetição de substantivos no texto, tornando a comunicação mais fluida.
+                </div>
+            </section>
+
+            <!-- SEÇÃO ARTIGOS -->
+            <section id="artigos" class="section">
+                <h2>Artigos</h2>
+                
+                <div class="card">
+                    <h4>O que são Artigos?</h4>
+                    <p>Artigos são palavras que antecedem os substantivos, determinando-os ou generalizando-os.</p>
+                </div>
+
+                <h3>Tipos de Artigos</h3>
+
+                <div class="card">
+                    <h4>1. Artigos Definidos</h4>
+                    <p>Determinam o substantivo de forma precisa, específica.</p>
+                    <table>
+                        <tr>
+                            <th>Gênero</th>
+                            <th>Singular</th>
+                            <th>Plural</th>
+                        </tr>
+                        <tr>
+                            <td>Masculino</td>
+                            <td>o</td>
+                            <td>os</td>
+                        </tr>
+                        <tr>
+                            <td>Feminino</td>
+                            <td>a</td>
+                            <td>as</td>
+                        </tr>
+                    </table>
+                    <div class="example">
+                        <strong>Exemplos:</strong>
+                        <br>"<u>O</u> menino estuda muito." (um menino específico)
+                        <br>"<u>As</u> professoras são dedicadas." (professoras específicas)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>2. Artigos Indefinidos</h4>
+                    <p>Determinam o substantivo de forma vaga, imprecisa.</p>
+                    <table>
+                        <tr>
+                            <th>Gênero</th>
+                            <th>Singular</th>
+                            <th>Plural</th>
+                        </tr>
+                        <tr>
+                            <td>Masculino</td>
+                            <td>um</td>
+                            <td>uns</td>
+                        </tr>
+                        <tr>
+                            <td>Feminino</td>
+                            <td>uma</td>
+                            <td>umas</td>
+                        </tr>
+                    </table>
+                    <div class="example">
+                        <strong>Exemplos:</strong>
+                        <br>"<u>Um</u> menino estuda muito." (qualquer menino)
+                        <br>"<u>Umas</u> professoras são dedicadas." (algumas professoras)
+                    </div>
+                </div>
+
+                <h3>Combinações e Contrações</h3>
+
+                <div class="card">
+                    <h4>Artigos + Preposições</h4>
+                    <p>Artigos podem se combinar ou contrair com preposições:</p>
+                    <table>
+                        <tr>
+                            <th>Preposição</th>
+                            <th>Artigo</th>
+                            <th>Resultado</th>
+                        </tr>
+                        <tr>
+                            <td>de</td>
+                            <td>o, a, os, as</td>
+                            <td>do, da, dos, das</td>
+                        </tr>
+                        <tr>
+                            <td>em</td>
+                            <td>o, a, os, as</td>
+                            <td>no, na, nos, nas</td>
+                        </tr>
+                        <tr>
+                            <td>a</td>
+                            <td>o, a, os, as</td>
+                            <td>ao, à, aos, às</td>
+                        </tr>
+                        <tr>
+                            <td>por</td>
+                            <td>o, a, os, as</td>
+                            <td>pelo, pela, pelos, pelas</td>
+                        </tr>
+                    </table>
+                    <div class="example">
+                        <strong>Exemplos:</strong>
+                        <br>"Vim <u>da</u> escola." (de + a)
+                        <br>"Estou <u>no</u> parque." (em + o)
+                        <br>"Vou <u>ao</u> mercado." (a + o)
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Use artigos definidos para falar de algo específico e indefinidos para algo genérico.
+                </div>
+            </section>
+
+            <!-- SEÇÃO CONJUNÇÕES -->
+            <section id="conjuncoes" class="section">
+                <h2>Conjunções</h2>
+                
+                <div class="card">
+                    <h4>O que são Conjunções?</h4>
+                    <p>Conjunções são palavras que ligam orações ou termos de mesma função sintática, estabelecendo relação entre eles.</p>
+                </div>
+
+                <h3>Conjunções Coordenativas</h3>
+                <p>Ligam orações independentes ou termos de mesma função.</p>
+
+                <div class="card">
+                    <h4>1. Aditivas</h4>
+                    <p>Expressam ideia de adição, soma.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> e, nem, não só... mas também
+                        <br><strong>Frase:</strong> "Maria estuda <u>e</u> trabalha."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>2. Adversativas</h4>
+                    <p>Expressam ideia de oposição, contraste.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> mas, porém, contudo, todavia, entretanto
+                        <br><strong>Frase:</strong> "Estudei muito, <u>mas</u> não passei na prova."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>3. Alternativas</h4>
+                    <p>Expressam ideia de alternância ou escolha.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> ou, ou... ou, ora... ora, quer... quer
+                        <br><strong>Frase:</strong> "<u>Ou</u> você estuda <u>ou</u> reprova."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>4. Conclusivas</h4>
+                    <p>Expressam ideia de conclusão.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> logo, portanto, então, assim, pois (depois do verbo)
+                        <br><strong>Frase:</strong> "Estudei muito, <u>portanto</u> vou passar."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>5. Explicativas</h4>
+                    <p>Expressam ideia de explicação, justificativa.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> que, porque, pois (antes do verbo), porquanto
+                        <br><strong>Frase:</strong> "Estude, <u>pois</u> a prova é amanhã."
+                    </div>
+                </div>
+
+                <h3>Conjunções Subordinativas</h3>
+                <p>Ligam orações dependentes (subordinadas) a orações principais.</p>
+
+                <div class="card">
+                    <h4>1. Causais</h4>
+                    <p>Indicam causa.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> porque, como, visto que, já que, uma vez que
+                        <br><strong>Frase:</strong> "Não fui à escola <u>porque</u> estava doente."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>2. Condicionais</h4>
+                    <p>Indicam condição.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> se, caso, desde que, contanto que
+                        <br><strong>Frase:</strong> "<u>Se</u> estudar, você passará."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>3. Concessivas</h4>
+                    <p>Indicam concessão, fato contrário.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> embora, ainda que, mesmo que, apesar de que
+                        <br><strong>Frase:</strong> "<u>Embora</u> chovesse, fomos ao parque."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>4. Temporais</h4>
+                    <p>Indicam tempo.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> quando, enquanto, logo que, assim que, antes que
+                        <br><strong>Frase:</strong> "<u>Quando</u> cheguei, ela já havia saído."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>5. Finais</h4>
+                    <p>Indicam finalidade.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> para que, a fim de que, que
+                        <br><strong>Frase:</strong> "Estudo <u>para que</u> possa ter um futuro melhor."
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Conjunções são como pontes que conectam ideias no texto.
+                </div>
+            </section>
+
+            <!-- SEÇÃO PREPOSIÇÕES -->
+            <section id="preposicoes" class="section">
+                <h2>Preposições</h2>
+                
+                <div class="card">
+                    <h4>O que são Preposições?</h4>
+                    <p>Preposições são palavras invariáveis que estabelecem relação entre dois termos da oração, subordinando um ao outro.</p>
+                </div>
+
+                <h3>Preposições Essenciais</h3>
+                <p>São palavras que funcionam exclusivamente como preposições:</p>
+
+                <div class="card">
+                    <table>
+                        <tr>
+                            <th>Preposição</th>
+                            <th>Exemplo</th>
+                        </tr>
+                        <tr>
+                            <td>a</td>
+                            <td>Vou <u>a</u> São Paulo.</td>
+                        </tr>
+                        <tr>
+                            <td>ante</td>
+                            <td>Parou <u>ante</u> o portão.</td>
+                        </tr>
+                        <tr>
+                            <td>após</td>
+                            <td>Chegarei <u>após</u> o almoço.</td>
+                        </tr>
+                        <tr>
+                            <td>até</td>
+                            <td>Fui <u>até</u> a escola.</td>
+                        </tr>
+                        <tr>
+                            <td>com</td>
+                            <td>Saí <u>com</u> Maria.</td>
+                        </tr>
+                        <tr>
+                            <td>contra</td>
+                            <td>Lutou <u>contra</u> a injustiça.</td>
+                        </tr>
+                        <tr>
+                            <td>de</td>
+                            <td>Livro <u>de</u> português.</td>
+                        </tr>
+                        <tr>
+                            <td>desde</td>
+                            <td>Estudo <u>desde</u> cedo.</td>
+                        </tr>
+                        <tr>
+                            <td>em</td>
+                            <td>Moro <u>em</u> Vila dos Crentes.</td>
+                        </tr>
+                        <tr>
+                            <td>entre</td>
+                            <td>Fica <u>entre</u> nós.</td>
+                        </tr>
+                        <tr>
+                            <td>para</td>
+                            <td>Isto é <u>para</u> você.</td>
+                        </tr>
+                        <tr>
+                            <td>per</td>
+                            <td>Comprou <u>per</u> capita.</td>
+                        </tr>
+                        <tr>
+                            <td>perante</td>
+                            <td>Falou <u>perante</u> todos.</td>
+                        </tr>
+                        <tr>
+                            <td>por</td>
+                            <td>Passamos <u>por</u> ali.</td>
+                        </tr>
+                        <tr>
+                            <td>sem</td>
+                            <td>Fiquei <u>sem</u> dinheiro.</td>
+                        </tr>
+                        <tr>
+                            <td>sob</td>
+                            <td>Está <u>sob</u> a mesa.</td>
+                        </tr>
+                        <tr>
+                            <td>sobre</td>
+                            <td>Livro <u>sobre</u> a mesa.</td>
+                        </tr>
+                        <tr>
+                            <td>trás</td>
+                            <td>Por <u>trás</u> da porta.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Locuções Prepositivas</h3>
+                <p>Conjunto de palavras com valor de preposição. Sempre terminam em preposição.</p>
+
+                <div class="card">
+                    <div class="example">
+                        <strong>Exemplos:</strong> abaixo de, acerca de, acima de, ao lado de, a respeito de, de acordo com, em frente a, junto a, perto de, por causa de
+                        <br><br>
+                        <strong>Frases:</strong>
+                        <br>"A escola fica <u>ao lado de</u> casa."
+                        <br>"Não vim <u>por causa de</u> chuva."
+                        <br>"Moro <u>perto da</u> escola."
+                    </div>
+                </div>
+
+                <h3>Relações Estabelecidas pelas Preposições</h3>
+
+                <div class="card">
+                    <table>
+                        <tr>
+                            <th>Relação</th>
+                            <th>Exemplo</th>
+                        </tr>
+                        <tr>
+                            <td>Lugar</td>
+                            <td>Moro <u>em</u> Vila dos Crentes.</td>
+                        </tr>
+                        <tr>
+                            <td>Tempo</td>
+                            <td>Estudo <u>desde</u> manhã.</td>
+                        </tr>
+                        <tr>
+                            <td>Modo</td>
+                            <td>Fiz <u>com</u> carinho.</td>
+                        </tr>
+                        <tr>
+                            <td>Causa</td>
+                            <td>Chorou <u>de</u> alegria.</td>
+                        </tr>
+                        <tr>
+                            <td>Assunto</td>
+                            <td>Falamos <u>sobre</u> gramática.</td>
+                        </tr>
+                        <tr>
+                            <td>Posse</td>
+                            <td>Livro <u>de</u> Maria.</td>
+                        </tr>
+                        <tr>
+                            <td>Finalidade</td>
+                            <td>Vim <u>para</u> estudar.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Preposições são pequenas, mas essenciais para dar sentido às frases!
+                </div>
+            </section>
+
+            <!-- SEÇÃO ADVÉRBIOS -->
+            <section id="adverbios" class="section">
+                <h2>Advérbios</h2>
+                
+                <div class="card">
+                    <h4>O que são Advérbios?</h4>
+                    <p>Advérbios são palavras que modificam o sentido do verbo, do adjetivo ou de outro advérbio, indicando circunstâncias.</p>
+                </div>
+
+                <h3>Classificação dos Advérbios</h3>
+
+                <div class="card">
+                    <h4>1. Advérbios de Lugar</h4>
+                    <p>Indicam lugar, posição.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> aqui, ali, lá, acolá, cá, aí, acima, abaixo, dentro, fora, perto, longe, adiante, atrás
+                        <br><strong>Frase:</strong> "O livro está <u>ali</u>." / "Moro <u>perto</u> daqui."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>2. Advérbios de Tempo</h4>
+                    <p>Indicam tempo, momento.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> hoje, ontem, amanhã, agora, já, sempre, nunca, jamais, ainda, cedo, tarde, antes, depois
+                        <br><strong>Frase:</strong> "Estudei <u>ontem</u>." / "Vou estudar <u>amanhã</u>."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>3. Advérbios de Modo</h4>
+                    <p>Indicam modo, maneira. Muitos terminam em -mente.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> bem, mal, assim, devagar, rapidamente, calmamente, felizmente, tristemente
+                        <br><strong>Frase:</strong> "Ela canta <u>bem</u>." / "Estudou <u>cuidadosamente</u>."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>4. Advérbios de Intensidade</h4>
+                    <p>Indicam intensidade, grau.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> muito, pouco, bastante, demais, mais, menos, tão, quanto, quão, tanto
+                        <br><strong>Frase:</strong> "Estudei <u>muito</u>." / "É <u>tão</u> bonito!"
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>5. Advérbios de Afirmação</h4>
+                    <p>Afirmam algo.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> sim, certamente, realmente, efetivamente, verdadeiramente
+                        <br><strong>Frase:</strong> "<u>Sim</u>, eu estudei." / "<u>Certamente</u> irei."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>6. Advérbios de Negação</h4>
+                    <p>Negam algo.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> não, nunca, jamais, tampouco
+                        <br><strong>Frase:</strong> "<u>Não</u> estudei." / "<u>Nunca</u> desistirei."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>7. Advérbios de Dúvida</h4>
+                    <p>Expressam dúvida, incerteza.</p>
+                    <div class="example">
+                        <strong>Exemplos:</strong> talvez, quiçá, possivelmente, provavelmente, porventura
+                        <br><strong>Frase:</strong> "<u>Talvez</u> eu vá." / "<u>Provavelmente</u> choverá."
+                    </div>
+                </div>
+
+                <h3>Locuções Adverbiais</h3>
+                <p>Conjunto de palavras com valor de advérbio.</p>
+
+                <div class="card">
+                    <div class="example">
+                        <strong>Exemplos:</strong>
+                        <br>- De lugar: à direita, à esquerda, de longe, de perto
+                        <br>- De tempo: à noite, à tarde, às vezes, de manhã, de vez em quando
+                        <br>- De modo: às pressas, às claras, em silêncio, de cor
+                        <br>- De intensidade: em excesso, de todo, de muito
+                        <br><br>
+                        <strong>Frases:</strong>
+                        <br>"Estudo <u>à noite</u>."
+                        <br>"Fez o trabalho <u>às pressas</u>."
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Para identificar um advérbio, pergunte: Onde? Quando? Como? Quanto? A resposta será um advérbio.
+                </div>
+            </section>
+
+            <!-- SEÇÃO LINKS ÚTEIS -->
+            <section id="links" class="section">
+                <h2>Links Úteis para Aprofundar seus Estudos 🔗</h2>
+                
+                <p>Confira sites confiáveis para continuar aprendendo e praticando gramática da língua portuguesa!</p>
+
+                <div class="link-grid">
+                    <div class="link-card">
+                        <h4>📚 Brasil Escola</h4>
+                        <p>Portal completo com conteúdos de gramática, exercícios, videoaulas e textos didáticos sobre todas as classes gramaticais.</p>
+                        <a href="https://brasilescola.uol.com.br/gramatica" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>✍️ Mundo Educação</h4>
+                        <p>Artigos detalhados sobre gramática, ortografia, sintaxe e produção textual com exemplos práticos.</p>
+                        <a href="https://mundoeducacao.uol.com.br/gramatica" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>📖 Português</h4>
+                        <p>Site especializado em língua portuguesa com explicações claras, exercícios e dicas de gramática.</p>
+                        <a href="https://www.portugues.com.br/" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>🎯 Só Português</h4>
+                        <p>Portal educacional com conteúdo didático sobre gramática, literatura e produção de textos.</p>
+                        <a href="https://www.soportugues.com.br/" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>📝 Conjugação</h4>
+                        <p>Ferramenta para conjugar verbos em todos os tempos e modos verbais da língua portuguesa.</p>
+                        <a href="https://www.conjugacao.com.br/" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>🔍 Dicio - Dicionário Online</h4>
+                        <p>Dicionário completo da língua portuguesa com significados, sinônimos e exemplos de uso.</p>
+                        <a href="https://www.dicio.com.br/" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>📰 Gramática Online</h4>
+                        <p>Conteúdos de gramática com explicações objetivas e exemplos do dia a dia.</p>
+                        <a href="https://www.gramatica.net.br/" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>🎓 Nova Escola</h4>
+                        <p>Plataforma com recursos pedagógicos, planos de aula e atividades para professores e alunos.</p>
+                        <a href="https://novaescola.org.br/" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>📚 Academia Brasileira de Letras</h4>
+                        <p>Site oficial da ABL com informações sobre ortografia, vocabulário e norma culta da língua portuguesa.</p>
+                        <a href="https://www.academia.org.br/" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>🎮 Escola Games</h4>
+                        <p>Jogos educativos de português para aprender gramática de forma divertida e interativa.</p>
+                        <a href="https://www.escolagames.com.br/jogos/portugues/" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>📖 Toda Matéria</h4>
+                        <p>Conteúdos educacionais completos sobre gramática, literatura e redação.</p>
+                        <a href="https://www.todamateria.com.br/portugues/" target="_blank">Visitar Site</a>
+                    </div>
+
+                    <div class="link-card">
+                        <h4>✏️ Descomplica</h4>
+                        <p>Videoaulas e resumos sobre gramática, interpretação de texto e redação.</p>
+                        <a href="https://descomplica.com.br/portugues" target="_blank">Visitar Site</a>
+                    </div>
+                </div>
+
+                <div class="tip" style="margin-top: 2rem;">
+                    <strong>💡 Dica de Estudo:</strong> Visite esses sites regularmente, faça os exercícios propostos e assista às videoaulas. A prática constante é fundamental para dominar a gramática!
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Portal de Gramática - Vila dos Crentes</p>
+            <p>Projeto Extensionista II - Tecnologia Aplicada à Inclusão Digital</p>
+            <p>Desenvolvido por: Cleyton Martins Mendes (RU: 4606884)</p>
+            <p>CST em Análise e Desenvolvimento de Sistemas - UNINTER</p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconde todas as seções
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostra a seção selecionada
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // Atualiza o menu de navegação
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Adiciona classe active no link clicado
+            const activeLink = document.querySelector(`a[href="#${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Rola para o topo da página
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Gerencia navegação por âncoras
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showSection(hash);
+            }
+        });
+
+        // Carrega seção baseada na URL ao carregar a página
+        window.addEventListener('load', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showSection(hash);
+            } else {
+                showSection('inicio');
+            }
+        });
+    </script>
+</body>
+</html>
